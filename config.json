@@ -1,10 +1,10 @@
 {
-  "arm_lo": 2.0,
-  "arm_hi": 2.0,
+  "arm_lo": 4.0,
+  "arm_hi": 4.0,
   "fire_lo": 4.0,
-  "fire_hi": 0.0,
+  "fire_hi": 8.0,
   "top_n": 500,
   "top_etf_n": 100,
   "extra_codes": ["NVDA", "TSLA", "SOXL", "TQQQ", "TSLL", "NVDL"],
-  "ntfy_topic": "여기에-미국주식용-알림주제-입력"
+  "ntfy_topic": "RNZUS"
 }
