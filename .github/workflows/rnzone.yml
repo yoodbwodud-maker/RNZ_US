@@ -1,0 +1,40 @@
+name: RN Zone US
+on:
+  schedule:
+    # 미국 정규장 월~금 (서머타임 13:30~20:00 UTC / 동절기 14:30~21:00 UTC 모두 포함)
+    - cron: "30-59/5 13 * * 1-5"
+    - cron: "*/5 14-20 * * 1-5"
+    - cron: "0-5/5 21 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      test_push:
+        description: "테스트 알림만 보내기"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: rnzone-us
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests yfinance
+      - name: run
+        env:
+          TEST_PUSH: ${{ inputs.test_push == true && '1' || '' }}
+        run: python rnzone_cloud.py
+      - name: save state
+        if: ${{ !inputs.test_push }}
+        run: |
+          [ -f state.json ] || exit 0
+          git config user.name rnzone-bot
+          git config user.email bot@rnzone
+          git add state.json
+          git diff --cached --quiet || (git commit -m "state $(date -u +%H:%M)" && git pull --rebase --autostash && git push)
