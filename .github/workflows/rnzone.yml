@@ -2,9 +2,9 @@ name: RN Zone US
 on:
   schedule:
     # 미국 정규장 월~금 (서머타임 13:30~20:00 UTC / 동절기 14:30~21:00 UTC 모두 포함)
-    - cron: "30-59/5 13 * * 1-5"
-    - cron: "*/5 14-20 * * 1-5"
-    - cron: "0-5/5 21 * * 1-5"
+    - cron: "31-59/5 13 * * 1-5"
+    - cron: "1-59/5 14-20 * * 1-5"
+    - cron: "1-5/5 21 * * 1-5"
   workflow_dispatch:
     inputs:
       test_push:
