@@ -6,5 +6,5 @@
   "top_n": 500,
   "top_etf_n": 100,
   "extra_codes": ["NVDA", "TSLA", "SOXL", "TQQQ", "TSLL", "NVDL"],
-  "ntfy_topic": "RNZUS"
+  "ntfy_topic": "RNZUS-5227"
 }
