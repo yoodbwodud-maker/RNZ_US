@@ -3,7 +3,7 @@
   "arm_hi": 4.0,
   "fire_lo": 4.0,
   "fire_hi": 8.0,
-  "top_n": 500,
+  "top_n": 2000,
   "top_etf_n": 100,
   "extra_codes": ["NVDA", "TSLA", "SOXL", "TQQQ", "TSLL", "NVDL"],
   "ntfy_topic": "rnzus-5227-yoo"
